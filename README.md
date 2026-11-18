@@ -1,5 +1,7 @@
 # DevSync AI
 
+> **Project status:** The public repository contains a React/TypeScript frontend prototype, API and event contracts, and architecture documentation. Backend services, live repository indexing, LLM reasoning, Kafka processing, and automated pull requests are planned capabilities; they are not implemented here yet. Screens in the prototype use illustrative data.
+
 <div align="center">
 
 ![DevSync AI Banner](https://img.shields.io/badge/DevSync-AI--Assisted%20Code%20Review-0A84FF?style=for-the-badge&logo=github&logoColor=white)
@@ -22,16 +24,16 @@
 
 ## 📌 Overview
 
-**DevSync AI** is an enterprise-grade platform designed to give engineering teams deep, grounded repository intelligence. By uniting immutable code indexing, event-driven background processing, and citation-grounded LLM reasoning, DevSync AI enables developers to safely understand, analyze, and propose verified changes across large-scale codebases.
+**DevSync AI** is a prototype and system design for AI-assisted repository understanding and controlled code review. The current implementation demonstrates the user interface and defines contracts for the proposed backend workflows.
 
-### Why DevSync AI?
-- **Zero-Hallucination Answers:** Every AI suggestion is strictly grounded in immutable repository snapshots with verifiable line citations.
-- **Controlled Change Review:** AI cannot directly mutate code without approval gates, automated tests, and strict boundary validation.
-- **Enterprise Isolation:** Multi-tenant workspace separation, RBAC permission matrices, audit logs, and private code protection.
+### Design goals
+- **Grounded answers:** Link future AI suggestions to repository snapshots and file citations.
+- **Controlled change review:** Require approvals, tests, and boundary checks before proposed changes are applied.
+- **Workspace isolation:** Define permissions, audit events, and private code protections in the system design.
 
 ---
 
-## ⚡ Core Capabilities
+## ⚡ Planned capabilities
 
 | Feature | Description |
 | :--- | :--- |
@@ -45,7 +47,7 @@
 
 ## 🏗️ Architecture
 
-DevSync AI operates on an asynchronous, event-driven microservices architecture backed by strict schema contracts.
+The proposed architecture uses asynchronous, event-driven services backed by versioned schema contracts. The diagram describes the target system, not a deployed backend.
 
 ```mermaid
 flowchart TD
