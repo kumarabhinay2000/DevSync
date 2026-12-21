@@ -7,46 +7,58 @@ labeled as such in the UI — see `frontend/src/features/app/AppShell.tsx`.
 
 ## Prerequisites
 
-- A PostgreSQL database.
-- An OIDC provider (e.g. Keycloak) with a realm serving:
-  - an issuer URL (`OIDC_ISSUER_URI`)
-  - a JWKS endpoint (`OIDC_JWKS_URI`)
-  - a public client for the frontend (`VITE_OIDC_CLIENT_ID`) at `VITE_OIDC_AUTHORITY`
-- Docker and Docker Compose, for the containerized path below.
+- Docker and Docker Compose. That's it to run the stack below — it now bundles its own
+  OIDC provider (Keycloak) for local use, in addition to Postgres, the backend and the
+  frontend.
 
-Nothing in this repo stands up an OIDC provider for you; `docs/08-deployment-and-operations.md`
-describes the broader intended architecture (Keycloak, Redis, Kafka, etc.) but only the
-pieces above are required to run what's actually built.
+For a real deployment you'll eventually swap the bundled Keycloak for your own identity
+provider (see below); `docs/08-deployment-and-operations.md` describes the broader intended
+architecture (Redis, Kafka, etc.) but only Postgres + an OIDC provider are required to run
+what's actually built.
 
 ## Run with Docker Compose
 
 ```bash
 cp .env.example .env
-# edit .env: set DATABASE_PASSWORD, OIDC_ISSUER_URI, OIDC_JWKS_URI,
-# VITE_OIDC_AUTHORITY, VITE_OIDC_CLIENT_ID (and ALLOWED_ORIGINS if the
-# frontend won't be served from http://localhost:5173)
+# edit .env: set DATABASE_PASSWORD and KEYCLOAK_ADMIN_PASSWORD at minimum
 
 docker compose up --build
 ```
 
-- Backend: http://localhost:8080 (`GET /api/v1/health` is public; everything else needs a
-  JWT from the configured OIDC provider).
-- Frontend: http://localhost:5173, proxies `/api/*` to the backend container internally
-  (see `frontend/nginx.conf`), so no CORS setup is needed for this compose stack.
+This starts four services:
 
-Flyway migrations run automatically against the `postgres` service on backend startup.
+- **postgres** — the application database (migrated automatically by Flyway on backend startup).
+- **keycloak** — a bundled dev OIDC provider at http://localhost:8081, auto-seeded from
+  `keycloak/realm-export.json` with realm `devsync`, public client `devsync-web`, and a
+  test user `demo` / `DemoPass123!`. Admin console: http://localhost:8081 (login with
+  `KEYCLOAK_ADMIN` / `KEYCLOAK_ADMIN_PASSWORD` from `.env`).
+- **backend** — http://localhost:8080 (`GET /api/v1/health` is public; everything else
+  needs a JWT, validated against the Keycloak realm above by default).
+- **frontend** — http://localhost:5173, proxies `/api/*` to the backend container
+  internally (see `frontend/nginx.conf`), so no CORS setup is needed for this compose stack.
 
-## Deploying frontend and backend separately
+Sign in at http://localhost:5173 with `demo` / `DemoPass123!` to exercise the real
+login → workspaces → insights flow end to end.
 
-If the frontend is built and hosted somewhere else (a CDN, a different container platform),
-same-origin `/api` proxying won't apply. Instead:
+**This bundled Keycloak is for local/dev use only** (`start-dev` mode, trust-based admin
+bootstrap, no TLS). For an actual production deployment, either harden it (real TLS,
+`start` instead of `start-dev`, a managed Postgres backing store) or point at a managed
+OIDC provider instead — see the next section.
+
+## Deploying frontend and backend separately, or against a real OIDC provider
+
+If you're not using the bundled Keycloak (e.g. deploying against Auth0, a managed Keycloak,
+or hosting the frontend on a CDN separate from the backend), same-origin `/api` proxying
+and the bundled realm won't apply. Instead:
 
 1. Build the frontend image (or `npm run build`) with `VITE_API_BASE_URL` set to the
-   backend's public URL, e.g. `https://api.example.com`.
+   backend's public URL, e.g. `https://api.example.com`, and `VITE_OIDC_AUTHORITY` /
+   `VITE_OIDC_CLIENT_ID` pointing at your real realm/client.
 2. Set `ALLOWED_ORIGINS` on the backend to the frontend's public origin(s), comma-separated
    for more than one (see `backend/src/main/java/ai/devsync/backend/CorsConfig.java`).
-3. Set `OIDC_ISSUER_URI` / `OIDC_JWKS_URI` on the backend and `VITE_OIDC_AUTHORITY` /
-   `VITE_OIDC_CLIENT_ID` on the frontend to the same real OIDC realm.
+3. Set `OIDC_ISSUER_URI` / `OIDC_JWKS_URI` on the backend to the same real OIDC realm. Note
+   `OIDC_ISSUER_URI` must exactly match the `iss` claim your provider puts in its tokens.
+4. Remove the `keycloak` service from `docker-compose.yml` (or just don't start it).
 
 ## Environment variables
 
@@ -58,8 +70,8 @@ same-origin `/api` proxying won't apply. Instead:
 | `DATABASE_URL` | yes in prod | `jdbc:postgresql://localhost:5432/devsync` | Postgres JDBC URL. |
 | `DATABASE_USER` | yes in prod | `devsync` | Postgres user. |
 | `DATABASE_PASSWORD` | yes | — | Postgres password. |
-| `OIDC_ISSUER_URI` | yes in prod | `http://localhost:8081/realms/devsync` | JWT issuer for the resource server. |
-| `OIDC_JWKS_URI` | yes in prod | `http://localhost:8081/realms/devsync/protocol/openid-connect/certs` | JWKS endpoint for JWT validation. |
+| `OIDC_ISSUER_URI` | yes in prod | bundled Keycloak realm | JWT issuer for the resource server; must match the `iss` claim exactly. |
+| `OIDC_JWKS_URI` | yes in prod | bundled Keycloak realm | JWKS endpoint for JWT validation. |
 | `ALLOWED_ORIGINS` | yes if cross-origin | `http://localhost:5173` | Comma-separated origins allowed by CORS. |
 
 The `localhost`/`8081` defaults in `backend/src/main/resources/application.properties` exist
@@ -70,8 +82,8 @@ production environment.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `VITE_OIDC_AUTHORITY` | yes | Keycloak (or other OIDC) realm URL. |
-| `VITE_OIDC_CLIENT_ID` | yes | Public OIDC client id. |
+| `VITE_OIDC_AUTHORITY` | yes in prod | bundled Keycloak realm URL (or your own OIDC realm). |
+| `VITE_OIDC_CLIENT_ID` | yes in prod | bundled client id `devsync-web` (or your own). |
 | `VITE_GOOGLE_IDP_ALIAS` | no | Enables the "Sign in with Google" shortcut if set. |
 | `VITE_API_BASE_URL` | no | Backend origin. Leave empty for same-origin / compose-proxied deployments. |
 

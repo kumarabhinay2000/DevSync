@@ -14,18 +14,39 @@ services:
       timeout: 5s
       retries: 10
 
+  # Bundled OIDC provider so the stack has working auth out of the box.
+  # For a real deployment, point OIDC_ISSUER_URI / OIDC_JWKS_URI / VITE_OIDC_AUTHORITY
+  # at your own identity provider instead and remove this service.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: ["start-dev", "--import-realm"]
+    restart: unless-stopped
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?KEYCLOAK_ADMIN_PASSWORD must be set}
+      KC_HOSTNAME: ${KEYCLOAK_PUBLIC_HOST:-localhost}
+      KC_HOSTNAME_PORT: ${KEYCLOAK_PORT:-8081}
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+      KC_HTTP_ENABLED: "true"
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
+    ports:
+      - "${KEYCLOAK_PORT:-8081}:8080"
+
   backend:
     build: ./backend
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
+      keycloak:
+        condition: service_started
     environment:
       DATABASE_URL: jdbc:postgresql://postgres:5432/${DATABASE_NAME:-devsync}
       DATABASE_USER: ${DATABASE_USER:-devsync}
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:?DATABASE_PASSWORD must be set}
-      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:?OIDC_ISSUER_URI must be set}
-      OIDC_JWKS_URI: ${OIDC_JWKS_URI:?OIDC_JWKS_URI must be set}
+      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:-http://${KEYCLOAK_PUBLIC_HOST:-localhost}:${KEYCLOAK_PORT:-8081}/realms/devsync}
+      OIDC_JWKS_URI: ${OIDC_JWKS_URI:-http://keycloak:8080/realms/devsync/protocol/openid-connect/certs}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
@@ -34,8 +55,8 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_OIDC_AUTHORITY: ${VITE_OIDC_AUTHORITY:?VITE_OIDC_AUTHORITY must be set}
-        VITE_OIDC_CLIENT_ID: ${VITE_OIDC_CLIENT_ID:?VITE_OIDC_CLIENT_ID must be set}
+        VITE_OIDC_AUTHORITY: ${VITE_OIDC_AUTHORITY:-http://${KEYCLOAK_PUBLIC_HOST:-localhost}:${KEYCLOAK_PORT:-8081}/realms/devsync}
+        VITE_OIDC_CLIENT_ID: ${VITE_OIDC_CLIENT_ID:-devsync-web}
         VITE_GOOGLE_IDP_ALIAS: ${VITE_GOOGLE_IDP_ALIAS:-}
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
     restart: unless-stopped
