@@ -1,0 +1,6 @@
+apiVersion: v2
+name: devsync
+description: DevSync AI - backend, frontend, Postgres and bundled Keycloak
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

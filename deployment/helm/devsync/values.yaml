@@ -1,0 +1,75 @@
+# Default values for the devsync chart. Override with -f my-values.yaml or
+# --set for a real environment; never hardcode real secrets here.
+
+config:
+  databaseName: devsync
+  databaseUser: devsync
+  oidcIssuerUri: "http://keycloak:8080/realms/devsync"
+  oidcJwksUri: "http://keycloak:8080/realms/devsync/protocol/openid-connect/certs"
+  allowedOrigins: "https://devsync.example.com"
+  keycloakPublicHost: auth.devsync.example.com
+
+# Real values belong in a Helm secret / --set-string / external secrets
+# operator, not here. These are placeholders the chart refuses to install
+# with (see templates/secret.yaml's required() guard).
+secrets:
+  databasePassword: ""
+  keycloakAdminPassword: ""
+
+backend:
+  image:
+    repository: devsync-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 2
+  resources:
+    requests: { cpu: 100m, memory: 384Mi }
+    limits: { cpu: 500m, memory: 512Mi }
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+frontend:
+  image:
+    repository: devsync-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 2
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { cpu: 250m, memory: 128Mi }
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 4
+    targetCPUUtilizationPercentage: 70
+
+postgres:
+  image: postgres:16-alpine
+  storage: 1Gi
+  storageClassName: ""
+
+keycloak:
+  image: quay.io/keycloak/keycloak:26.0
+  # Mirrors keycloak/realm-export.json - keep both in sync by hand.
+  realmImportFile: ../../../keycloak/realm-export.json
+
+ingress:
+  enabled: true
+  className: nginx
+  appHost: devsync.example.com
+  authHost: auth.devsync.example.com
+  certManager:
+    enabled: false
+    clusterIssuer: letsencrypt-prod
+
+networkPolicy:
+  enabled: true
+
+postgresBackup:
+  enabled: true
+  schedule: "0 2 * * *"
+  retentionCount: 14
+  storage: 5Gi

@@ -1,0 +1,20 @@
+{{- if .Values.ingress.certManager.enabled }}
+# Requires cert-manager (https://cert-manager.io) already installed in the
+# cluster - this only adds a ClusterIssuer on top of it. ClusterIssuer is
+# cluster-scoped (not namespaced), so this is only rendered once regardless
+# of which namespace the release installs into.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: {{ .Values.ingress.certManager.clusterIssuer }}
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: replace-me@example.com
+    privateKeySecretRef:
+      name: {{ .Values.ingress.certManager.clusterIssuer }}-account-key
+    solvers:
+      - http01:
+          ingress:
+            ingressClassName: {{ .Values.ingress.className }}
+{{- end }}

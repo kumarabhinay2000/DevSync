@@ -1,0 +1,7 @@
+app_dir: /opt/devsync
+
+# Secrets below should come from a vault-encrypted secrets.yml passed with
+# -e @secrets.yml, not from this file. Defaults here are placeholders only.
+db_password: "{{ vault_db_password | default('REPLACE_ME') }}"
+keycloak_admin_password: "{{ vault_keycloak_admin_password | default('REPLACE_ME') }}"
+allowed_origins: "https://{{ public_hostname | default('devsync.example.com') }}"

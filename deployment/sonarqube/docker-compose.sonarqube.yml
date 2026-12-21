@@ -1,0 +1,15 @@
+# Local SonarQube for trying out static analysis before wiring it into CI.
+# Community Edition; data is ephemeral (no named volumes) since this is for
+# local experimentation, not a long-lived instance.
+#
+# Usage:
+#   docker compose -f deployment/sonarqube/docker-compose.sonarqube.yml up -d
+#   open http://localhost:9000 (admin/admin, forced to change on first login)
+#   create a project + token, then run sonar-scanner (see sonar-project.properties)
+services:
+  sonarqube:
+    image: sonarqube:10.7-community
+    ports:
+      - "${SONARQUBE_PORT:-9000}:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"

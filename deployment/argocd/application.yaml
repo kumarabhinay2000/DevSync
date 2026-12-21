@@ -1,0 +1,46 @@
+# GitOps entrypoint: apply this once to a cluster that has ArgoCD installed,
+# and ArgoCD takes over continuous deployment of the Helm chart in
+# ../helm/devsync, tracking this repo's main branch. Not independently
+# testable here (no live cluster + ArgoCD install available in this
+# session) - review the repoURL and values overrides before applying.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devsync
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/kumarabhinay2000/DevSync.git
+    targetRevision: main
+    path: deployment/helm/devsync
+    helm:
+      valueFiles:
+        - values.yaml
+      # Secrets must NOT live in this file or in git. Use one of:
+      #  - argocd-vault-plugin / External Secrets Operator to inject them, or
+      #  - a separate, cluster-local Secret created out-of-band and
+      #    referenced instead of Helm's generated one (adjust the chart).
+      parameters:
+        - name: ingress.certManager.enabled
+          value: "true"
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: devsync
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m

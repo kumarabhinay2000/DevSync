@@ -1,0 +1,44 @@
+name: SonarQube Analysis
+
+# Manual only: requires SONAR_TOKEN and SONAR_HOST_URL repo secrets pointing
+# at a real SonarQube/SonarCloud instance, neither of which exists yet here.
+# Trigger from the Actions tab once those secrets are added.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Build backend with coverage
+        working-directory: backend
+        run: ./mvnw -B test
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build frontend with coverage
+        working-directory: frontend
+        run: |
+          npm ci
+          npx vitest run --coverage
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v4
+        with:
+          projectBaseDir: .
+          args: >
+            -Dproject.settings=deployment/sonarqube/sonar-project.properties
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

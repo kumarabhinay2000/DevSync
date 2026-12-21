@@ -79,3 +79,23 @@ logs/
 
 # Local database backups (deployment/docker/backup-postgres.sh output)
 /backups/
+
+# Ansible local-only files
+deployment/ansible/inventory.ini
+deployment/ansible/secrets.yml
+
+# Terraform local state/plan/vars (never commit real state or secrets)
+deployment/terraform/.terraform/
+deployment/terraform/.terraform.lock.hcl
+deployment/terraform/*.tfstate
+deployment/terraform/*.tfstate.*
+deployment/terraform/terraform.tfvars
+deployment/terraform/*.tfplan
+
+# Helm local render/debug output
+deployment/helm/**/render.yaml
+deployment/helm/**/render_err.txt
+
+# SonarQube local token/scan output
+deployment/sonarqube/_token.json
+.scannerwork/
