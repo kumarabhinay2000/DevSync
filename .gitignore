@@ -76,3 +76,6 @@ logs/
 *.log
 *.tmp
 *.temp
+
+# Local database backups (deployment/docker/backup-postgres.sh output)
+/backups/

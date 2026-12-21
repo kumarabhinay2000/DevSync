@@ -10,6 +10,9 @@ resources:
   - backend.yaml
   - frontend.yaml
   - ingress.yaml
+  - policies.yaml
+  - cert-manager.yaml
+  - postgres-backup.yaml
 # keycloak-realm.json mirrors keycloak/realm-export.json at the repo root (same
 # dev/demo realm, redirect URIs updated for the cluster's host) - kustomize
 # can't reference files outside this directory, so keep both in sync by hand.

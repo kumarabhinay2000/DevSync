@@ -1,0 +1,59 @@
+# Daily pg_dump to a PVC. For real off-cluster durability, swap the
+# emptyDir-style approach below for an object-storage upload (e.g. pipe
+# pg_dump into `aws s3 cp - s3://.../backup-$(date).sql.gz`) instead of/as
+# well as keeping it on the backup-data PVC.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-backup-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup
+spec:
+  schedule: "0 2 * * *" # daily at 02:00
+  successfulJobsHistoryLimit: 7
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: pg-dump
+              image: postgres:16-alpine
+              env:
+                - name: PGHOST
+                  value: "postgres"
+                - name: PGUSER
+                  valueFrom:
+                    configMapKeyRef: { name: devsync-config, key: DATABASE_USER }
+                - name: PGDATABASE
+                  valueFrom:
+                    configMapKeyRef: { name: devsync-config, key: DATABASE_NAME }
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef: { name: devsync-secrets, key: DATABASE_PASSWORD }
+              command:
+                - sh
+                - -c
+                - |
+                  set -e
+                  FILE=/backup/devsync-$(date +%Y%m%d-%H%M%S).sql.gz
+                  pg_dump | gzip > "$FILE"
+                  echo "wrote $FILE"
+                  # keep the last 14 local backups
+                  cd /backup && ls -1t devsync-*.sql.gz | tail -n +15 | xargs -r rm --
+              volumeMounts:
+                - name: backup-data
+                  mountPath: /backup
+          volumes:
+            - name: backup-data
+              persistentVolumeClaim:
+                claimName: postgres-backup-data

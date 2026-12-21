@@ -1,0 +1,38 @@
+groups:
+  - name: devsync-backend
+    rules:
+      - alert: BackendDown
+        expr: up{job="devsync-backend"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "Backend target is down"
+          description: "Prometheus has not been able to scrape the devsync-backend target for 1 minute."
+
+      - alert: BackendHighErrorRate
+        expr: |
+          sum(rate(http_server_requests_seconds_count{job="devsync-backend", status=~"5.."}[5m]))
+          / sum(rate(http_server_requests_seconds_count{job="devsync-backend"}[5m])) > 0.05
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Backend 5xx error rate above 5%"
+          description: "More than 5% of HTTP responses in the last 5 minutes were 5xx."
+
+      - alert: BackendHighHeapUsage
+        expr: |
+          jvm_memory_used_bytes{job="devsync-backend", area="heap"}
+          / jvm_memory_max_bytes{job="devsync-backend", area="heap"} > 0.9
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Backend JVM heap usage above 90%"
+          description: "Heap usage has stayed above 90% of the max for 5 minutes - check for a leak or raise -Xmx."
+
+      - alert: BackendDatabasePoolExhausted
+        expr: hikaricp_connections_active{job="devsync-backend"} >= hikaricp_connections_max{job="devsync-backend"}
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "HikariCP connection pool exhausted"
+          description: "All database connections in the pool are in use for 2+ minutes."

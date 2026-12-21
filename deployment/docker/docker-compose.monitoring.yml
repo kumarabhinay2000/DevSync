@@ -1,11 +1,13 @@
-# Monitoring overlay: adds Prometheus + Grafana to the main stack, scraping the
-# backend's real Micrometer metrics (no fabricated data).
+# Monitoring overlay: adds Prometheus, Alertmanager, Loki/Promtail and Grafana
+# to the main stack, all wired to real data (Micrometer metrics, actual
+# container logs) - nothing here is fabricated.
 #
 # Run together with the main stack from the repo root:
 #   docker compose -f docker-compose.yml -f deployment/docker/docker-compose.monitoring.yml up --build
 #
 # Grafana: http://localhost:3000 (admin / admin by default, change via GRAFANA_ADMIN_PASSWORD)
 # Prometheus: http://localhost:9090
+# Alertmanager: http://localhost:9093
 
 services:
   prometheus:
@@ -13,11 +15,40 @@ services:
     restart: unless-stopped
     volumes:
       - ./deployment/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deployment/monitoring/prometheus/alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
       - prometheus-data:/prometheus
     ports:
       - "${PROMETHEUS_PORT:-9090}:9090"
     depends_on:
       - backend
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    restart: unless-stopped
+    volumes:
+      - ./deployment/monitoring/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "${ALERTMANAGER_PORT:-9093}:9093"
+
+  loki:
+    image: grafana/loki:3.3.0
+    restart: unless-stopped
+    volumes:
+      - ./deployment/monitoring/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - loki-data:/loki
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    ports:
+      - "${LOKI_PORT:-3100}:3100"
+
+  promtail:
+    image: grafana/promtail:3.3.0
+    restart: unless-stopped
+    volumes:
+      - ./deployment/monitoring/promtail/promtail-config.yml:/etc/promtail/config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command: ["-config.file=/etc/promtail/config.yml"]
+    depends_on:
+      - loki
 
   grafana:
     image: grafana/grafana:11.3.1
@@ -33,7 +64,9 @@ services:
       - "${GRAFANA_PORT:-3000}:3000"
     depends_on:
       - prometheus
+      - loki
 
 volumes:
   prometheus-data:
   grafana-data:
+  loki-data:
