@@ -1,0 +1,15 @@
+# Non-secret configuration. Edit the placeholder values (hosts, origins) for your
+# actual domain before applying. Secret values (passwords) live in secret.yaml instead.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devsync-config
+data:
+  DATABASE_NAME: "devsync"
+  DATABASE_USER: "devsync"
+  ALLOWED_ORIGINS: "https://devsync.example.com"
+  KEYCLOAK_PUBLIC_HOST: "auth.devsync.example.com"
+  OIDC_ISSUER_URI: "https://auth.devsync.example.com/realms/devsync"
+  OIDC_JWKS_URI: "http://keycloak:8080/realms/devsync/protocol/openid-connect/certs"
+  VITE_OIDC_AUTHORITY: "https://auth.devsync.example.com/realms/devsync"
+  VITE_OIDC_CLIENT_ID: "devsync-web"

@@ -1,0 +1,65 @@
+# Bundled dev/demo OIDC provider, mirroring docker-compose.yml's keycloak service.
+# For a real production cluster, replace this with a hardened Keycloak install
+# (start, not start-dev; real TLS; external Postgres) or an external IdP, and
+# update devsync-config's OIDC_* / VITE_OIDC_* values to match.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+  labels:
+    app: keycloak
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keycloak
+  template:
+    metadata:
+      labels:
+        app: keycloak
+    spec:
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.0
+          args: ["start-dev", "--import-realm"]
+          ports:
+            - containerPort: 8080
+          env:
+            - name: KEYCLOAK_ADMIN
+              value: "admin"
+            - name: KEYCLOAK_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: devsync-secrets, key: KEYCLOAK_ADMIN_PASSWORD }
+            - name: KC_HOSTNAME
+              valueFrom:
+                configMapKeyRef: { name: devsync-config, key: KEYCLOAK_PUBLIC_HOST }
+            - name: KC_HTTP_ENABLED
+              value: "true"
+            - name: KC_HOSTNAME_STRICT_HTTPS
+              value: "false"
+          volumeMounts:
+            - name: realm-import
+              mountPath: /opt/keycloak/data/import
+          readinessProbe:
+            httpGet: { path: /realms/devsync, port: 8080 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /realms/devsync, port: 8080 }
+            initialDelaySeconds: 40
+            periodSeconds: 20
+      volumes:
+        - name: realm-import
+          configMap:
+            name: keycloak-realm
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak
+spec:
+  selector:
+    app: keycloak
+  ports:
+    - port: 8080
+      targetPort: 8080

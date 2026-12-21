@@ -1,0 +1,89 @@
+// Declarative pipeline for DevSync AI. Each stage runs in its own throwaway
+// Docker agent so the Jenkins controller itself needs nothing but Docker.
+pipeline {
+    agent none
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('Backend: build & test') {
+            agent {
+                docker {
+                    image 'eclipse-temurin:21-jdk'
+                    args '-v $HOME/.m2:/root/.m2'
+                }
+            }
+            steps {
+                dir('backend') {
+                    sh './mvnw -B -q test'
+                    sh './mvnw -B -q -DskipTests package'
+                    archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+                }
+            }
+        }
+
+        stage('Frontend: build & test') {
+            agent {
+                docker {
+                    image 'node:22-alpine'
+                }
+            }
+            steps {
+                dir('frontend') {
+                    sh 'npm ci'
+                    sh 'npm run build'
+                    sh 'npx vitest run'
+                }
+            }
+        }
+
+        stage('Build Docker images') {
+            agent any
+            steps {
+                sh 'docker build -t devsync-backend:${BUILD_NUMBER} ./backend'
+                sh 'docker build -t devsync-frontend:${BUILD_NUMBER} ./frontend'
+            }
+        }
+
+        stage('Push images') {
+            agent any
+            when { branch 'main' }
+            environment {
+                REGISTRY = credentials('devsync-registry-credentials')
+            }
+            steps {
+                sh '''
+                    echo "$REGISTRY_PSW" | docker login "$REGISTRY_URL" -u "$REGISTRY_USR" --password-stdin
+                    docker tag devsync-backend:${BUILD_NUMBER} "$REGISTRY_URL"/devsync-backend:${BUILD_NUMBER}
+                    docker tag devsync-frontend:${BUILD_NUMBER} "$REGISTRY_URL"/devsync-frontend:${BUILD_NUMBER}
+                    docker push "$REGISTRY_URL"/devsync-backend:${BUILD_NUMBER}
+                    docker push "$REGISTRY_URL"/devsync-frontend:${BUILD_NUMBER}
+                '''
+            }
+        }
+
+        stage('Deploy') {
+            agent any
+            when { branch 'main' }
+            steps {
+                sh '''
+                    kubectl -n devsync set image deployment/backend backend="$REGISTRY_URL"/devsync-backend:${BUILD_NUMBER}
+                    kubectl -n devsync set image deployment/frontend frontend="$REGISTRY_URL"/devsync-frontend:${BUILD_NUMBER}
+                    kubectl -n devsync rollout status deployment/backend
+                    kubectl -n devsync rollout status deployment/frontend
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            node('built-in') {
+                cleanWs()
+            }
+        }
+    }
+}

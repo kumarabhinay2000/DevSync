@@ -1,0 +1,46 @@
+# Requires an ingress controller (e.g. ingress-nginx) installed in the cluster.
+# Routes /api straight to the backend Service and everything else to the frontend,
+# so the browser sees one origin and the frontend's relative /api/v1 calls work
+# without CORS, matching how the Docker Compose stack behaves via its own nginx proxy.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: devsync
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: ["devsync.example.com", "auth.devsync.example.com"]
+      secretName: devsync-tls
+  rules:
+    - host: devsync.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80
+    # Keycloak serves its paths (/realms, /resources, /admin, ...) at the
+    # root, so it gets its own hostname rather than a path prefix under the
+    # main host, to avoid path-rewriting.
+    - host: auth.devsync.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
+                port:
+                  number: 8080

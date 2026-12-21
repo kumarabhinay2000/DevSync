@@ -1,0 +1,88 @@
+{
+  "title": "DevSync Backend Overview",
+  "uid": "devsync-backend-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "HTTP request rate (by status)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": null,
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(http_server_requests_seconds_count{job=\"devsync-backend\"}[5m]))",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "HTTP request latency (p95)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": null,
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"devsync-backend\"}[5m])))",
+          "legendFormat": "p95 latency (s)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "JVM heap used",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": null,
+      "targets": [
+        {
+          "expr": "jvm_memory_used_bytes{job=\"devsync-backend\", area=\"heap\"}",
+          "legendFormat": "{{id}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Process CPU usage",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": null,
+      "targets": [
+        {
+          "expr": "process_cpu_usage{job=\"devsync-backend\"}",
+          "legendFormat": "CPU usage"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Hikari active DB connections",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "datasource": null,
+      "targets": [
+        {
+          "expr": "hikaricp_connections_active{job=\"devsync-backend\"}",
+          "legendFormat": "active"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Backend uptime",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "datasource": null,
+      "targets": [
+        {
+          "expr": "process_uptime_seconds{job=\"devsync-backend\"}",
+          "legendFormat": "uptime (s)"
+        }
+      ]
+    }
+  ]
+}

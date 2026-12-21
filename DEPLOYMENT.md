@@ -87,8 +87,16 @@ production environment.
 | `VITE_GOOGLE_IDP_ALIAS` | no | Enables the "Sign in with Google" shortcut if set. |
 | `VITE_API_BASE_URL` | no | Backend origin. Leave empty for same-origin / compose-proxied deployments. |
 
+## Kubernetes, CI/CD, and monitoring
+
+Docker Compose above is the quickest path to a running stack. For Kubernetes manifests,
+Jenkins and GitHub Actions pipelines, and a Prometheus/Grafana monitoring stack wired to the
+backend's real Actuator metrics, see [`deployment/README.md`](deployment/README.md) - it
+also states plainly which of those were actually tested in this environment versus only
+authored and reviewed.
+
 ## What's not covered here
 
-CI/CD pipelines, TLS termination, autoscaling, and observability (metrics/tracing/logs
-shipping) aren't set up in this repo. Put a reverse proxy or load balancer in front of the
-`backend` and `frontend` containers for TLS in production.
+TLS termination and autoscaling aren't set up in this repo. Put a reverse proxy, load
+balancer, or ingress controller in front of the `backend` and `frontend` containers for TLS
+in production.
