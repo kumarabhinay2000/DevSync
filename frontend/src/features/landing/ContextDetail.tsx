@@ -50,8 +50,8 @@ export function ContextDetail() {
       aria-labelledby="context-title"
       className="border-y border-border bg-surface-muted py-24"
     >
-      <div className="container-page grid items-center gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <Reveal>
+      <div className="container-page grid min-w-0 grid-cols-1 items-center gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <Reveal className="min-w-0">
           <h2
             id="context-title"
             className="text-[32px] font-bold leading-[1.15] tracking-[-0.015em] text-foreground md:text-[40px]"
@@ -80,7 +80,7 @@ export function ContextDetail() {
           </ul>
         </Reveal>
 
-        <Reveal delay={150}>
+        <Reveal className="min-w-0" delay={150}>
         <figure
           aria-label="Illustrative chat answer with the cited ProjectService source"
           className="overflow-hidden rounded-dialog border border-border bg-surface shadow-panel"

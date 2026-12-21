@@ -11,9 +11,9 @@ export function Hero() {
       {/* Quiet dotted grid, fades out toward the bottom */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 [background-image:radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)] opacity-60"
+        className="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--color-border)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)] opacity-50"
       />
-      <div className="container-page relative grid items-center gap-16 py-20 lg:grid-cols-2 lg:py-24">
+      <div className="container-page relative grid min-w-0 items-start gap-14 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:py-28">
         <div>
           <span
             className="animate-rise inline-flex items-center gap-2 rounded-full border border-primary/20 bg-selected px-3.5 py-1.5 text-[13px] font-semibold text-primary"
@@ -27,7 +27,7 @@ export function Hero() {
           </span>
 
           <h1
-            className="animate-rise mt-7 text-[44px] font-bold leading-[1.05] tracking-[-0.02em] text-foreground sm:text-[56px] xl:whitespace-nowrap"
+            className="animate-rise mt-8 max-w-[13ch] text-[clamp(3.25rem,5.5vw,5.5rem)] font-bold leading-[1.02] tracking-[-0.055em] text-foreground"
             style={rise(120)}
           >
             Understand your code.
@@ -35,7 +35,7 @@ export function Hero() {
             <span className="text-primary">Build with confidence.</span>
           </h1>
 
-          <p className="animate-rise mt-6 max-w-[34rem] text-lg leading-8 text-muted-foreground" style={rise(260)}>
+          <p className="animate-rise mt-7 max-w-[33rem] text-lg leading-8 text-muted-foreground" style={rise(260)}>
             Explore your repository, get answers grounded in your code, and review changes with
             confidence.
           </p>
@@ -60,7 +60,10 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="animate-rise" style={rise(250)}>
+        <div className="animate-rise min-w-0" style={rise(250)}>
+          <div className="mb-3 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+            <span className="h-px w-8 bg-primary" aria-hidden /> Illustrative product preview
+          </div>
           <AppPreview />
         </div>
       </div>

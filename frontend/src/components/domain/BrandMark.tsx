@@ -6,18 +6,16 @@ export function BrandMark({ className }: { className?: string }) {
       viewBox="0 0 32 32"
       className={cn('size-8 shrink-0', className)}
       role="img"
-      aria-label="DevSync AI"
+      aria-label="Baseline"
     >
-      <rect width="32" height="32" rx="8" fill="#1D4ED8" />
+      <path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z" fill="none" stroke="#00AEB9" strokeWidth="2" strokeLinejoin="round" />
       <path
-        d="M12 11l-5 5 5 5M20 11l5 5-5 5"
+        d="m3 9.5 13 7.5 13-7.5M16 17v13"
         fill="none"
-        stroke="#fff"
-        strokeWidth="2.4"
-        strokeLinecap="round"
+        stroke="#00AEB9"
+        strokeWidth="2"
         strokeLinejoin="round"
       />
-      <path d="M17.5 9l-3 14" stroke="#DBEAFE" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )
 }
@@ -32,7 +30,7 @@ export function Brand({ className, tone = 'light' }: { className?: string; tone?
           tone === 'dark' ? 'text-white' : 'text-foreground',
         )}
       >
-        DevSync AI
+        Baseline
       </span>
     </span>
   )

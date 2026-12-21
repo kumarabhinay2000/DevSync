@@ -23,7 +23,7 @@ function Connector({ label }: { label: string }) {
 
 export function JourneyPanel({ selectedId, onSelect }: { selectedId: EnvId; onSelect: (id: EnvId) => void }) {
   return (
-    <section aria-labelledby="journey-title" className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft">
+    <section aria-labelledby="journey-title" className="rounded-2xl border border-obs-border bg-surface p-6 shadow-soft">
       <h2 id="journey-title" className="text-[26px] font-bold tracking-[-0.02em]">
         Your development journey
       </h2>
@@ -38,7 +38,7 @@ export function JourneyPanel({ selectedId, onSelect }: { selectedId: EnvId; onSe
                 aria-pressed={env.id === selectedId}
                 onClick={() => onSelect(env.id)}
                 className={cn(
-                  'w-full rounded-2xl bg-white p-4 text-left shadow-soft transition-shadow hover:shadow-panel',
+                  'w-full rounded-2xl bg-surface p-4 text-left shadow-soft transition-shadow hover:shadow-panel',
                   env.id === selectedId ? `ring-2 ${ring[env.id]}` : 'ring-1 ring-obs-border',
                 )}
               >

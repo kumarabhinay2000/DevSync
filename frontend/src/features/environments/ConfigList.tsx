@@ -17,7 +17,7 @@ export function NotConnected() {
 
 export function ConfigList({ selectedId, onSelect }: { selectedId: EnvId; onSelect: (id: EnvId) => void }) {
   return (
-    <section aria-labelledby="configs-title" className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft">
+    <section aria-labelledby="configs-title" className="rounded-2xl border border-obs-border bg-surface p-6 shadow-soft">
       <h2 id="configs-title" className="text-[24px] font-bold tracking-[-0.02em]">
         Environment configurations
       </h2>
@@ -64,7 +64,7 @@ export function ConfigList({ selectedId, onSelect }: { selectedId: EnvId; onSele
                   className={cn(
                     'flex size-12 shrink-0 items-center justify-center rounded-xl',
                     tone,
-                    selected && 'bg-white shadow-soft',
+                    selected && 'bg-surface shadow-soft',
                   )}
                 >
                   <Icon className="size-6" strokeWidth={1.8} aria-hidden />

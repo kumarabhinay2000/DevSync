@@ -24,7 +24,7 @@ function NextAction({ repo }: { repo: Repo }) {
   return (
     <Link
       to={`/app/repositories/${repo.id}`}
-      className="inline-flex h-10 items-center rounded-control border border-obs-border bg-white px-4 text-[15px] font-semibold transition-colors hover:bg-obs-selected"
+      className="inline-flex h-10 items-center rounded-control border border-obs-border bg-surface px-4 text-[15px] font-semibold transition-colors hover:bg-obs-selected"
     >
       {repo.status === 'indexing' ? 'View job →' : 'View details →'}
     </Link>
@@ -34,7 +34,7 @@ function NextAction({ repo }: { repo: Repo }) {
 function StatusGuide() {
   const items = [
     { icon: CheckCircle2, tone: 'text-success bg-success-bg', label: 'Ready', hint: 'Ask about code' },
-    { icon: Loader, tone: 'text-[#1d3fbf] bg-obs-selected', label: 'Indexing', hint: 'Follow the job' },
+    { icon: Loader, tone: 'text-cobalt bg-obs-selected', label: 'Indexing', hint: 'Follow the job' },
     { icon: AlertTriangle, tone: 'text-warning bg-warning-bg', label: 'Needs attention', hint: 'Review the latest attempt' },
   ]
   return (
@@ -81,7 +81,7 @@ export function RepositoryBrowser({
   }, [query, status])
 
   return (
-    <section aria-labelledby="browser-title" className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft">
+    <section aria-labelledby="browser-title" className="rounded-2xl border border-obs-border bg-surface p-6 shadow-soft">
       <div className="flex items-center justify-between">
         <h2 id="browser-title" className="text-[24px] font-bold tracking-[-0.02em]">
           Connected repositories
@@ -101,7 +101,7 @@ export function RepositoryBrowser({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter loaded repositories…"
-            className="h-11 w-full rounded-control border border-obs-border bg-white pl-10 pr-3 text-[15px] placeholder:text-obs-muted focus:border-cobalt"
+            className="h-11 w-full rounded-control border border-obs-border bg-surface pl-10 pr-3 text-[15px] placeholder:text-obs-muted focus:border-cobalt"
           />
         </label>
 
@@ -110,7 +110,7 @@ export function RepositoryBrowser({
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value as Filter)}
-            className="h-11 rounded-control border border-obs-border bg-white px-3.5 text-[15px] font-medium focus:border-cobalt"
+            className="h-11 rounded-control border border-obs-border bg-surface px-3.5 text-[15px] font-medium focus:border-cobalt"
           >
             <option value="all">All statuses</option>
             <option value="ready">Ready</option>
@@ -190,14 +190,14 @@ export function RepositoryBrowser({
                   onClick={() => onSelect(r.id)}
                   className="flex min-w-0 items-center gap-4 text-left"
                 >
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white shadow-soft ring-1 ring-obs-border">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface shadow-soft ring-1 ring-obs-border">
                     <RepoIcon kind={r.icon} className="size-7" />
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate font-mono text-[17px] font-bold">{r.name}</span>
                     <span className="block truncate font-mono text-[13px] text-obs-muted">{r.path}</span>
                     <span className="mt-1.5 flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-obs-border bg-white px-2.5 py-0.5 text-[12.5px] font-medium">
+                      <span className="rounded-full border border-obs-border bg-surface px-2.5 py-0.5 text-[12.5px] font-medium">
                         {r.stack}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-ivory px-2.5 py-0.5 text-[12.5px] font-medium text-obs-muted">

@@ -12,7 +12,7 @@ function nextAction(status: (typeof repos)[number]['status']) {
 
 export function RepositoryRows() {
   return (
-    <section aria-labelledby="repos-title" className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft">
+    <section aria-labelledby="repos-title" className="rounded-2xl border border-obs-border bg-surface p-6 shadow-soft">
       <div className="flex items-center justify-between">
         <h2 id="repos-title" className="text-[24px] font-bold tracking-[-0.02em]">
           Your repositories

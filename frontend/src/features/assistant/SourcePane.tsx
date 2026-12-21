@@ -9,7 +9,7 @@ export function SourcePane({ citation, note }: { citation: Citation | null; note
   return (
     <aside
       aria-labelledby="source-title"
-      className="flex min-w-0 flex-col rounded-2xl border border-obs-border bg-white shadow-soft"
+      className="flex min-w-0 flex-col rounded-2xl border border-obs-border bg-surface shadow-soft"
     >
       <header className="border-b border-obs-border px-5 py-4">
         <div className="flex items-center justify-between">
@@ -69,7 +69,7 @@ export function SourcePane({ citation, note }: { citation: Citation | null; note
             <button
               type="button"
               onClick={() => copy('source', citation.code.trimEnd())}
-              className="inline-flex h-10 items-center gap-2 rounded-control border border-obs-border bg-white px-4 text-[14px] font-semibold transition-colors hover:bg-obs-selected"
+              className="inline-flex h-10 items-center gap-2 rounded-control border border-obs-border bg-surface px-4 text-[14px] font-semibold transition-colors hover:bg-obs-selected"
             >
               {copied === 'source' ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
               {copied === 'source' ? 'Copied' : 'Copy source'}
@@ -78,7 +78,7 @@ export function SourcePane({ citation, note }: { citation: Citation | null; note
               type="button"
               disabled
               title="Illustrative data: there is no live GitHub repository behind this view"
-              className="inline-flex h-10 items-center gap-2 rounded-control border border-obs-border bg-white px-4 text-[14px] font-semibold opacity-60"
+              className="inline-flex h-10 items-center gap-2 rounded-control border border-obs-border bg-surface px-4 text-[14px] font-semibold opacity-60"
             >
               Open on GitHub
               <ExternalLink className="size-4" aria-hidden />

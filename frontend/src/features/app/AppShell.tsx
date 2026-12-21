@@ -1,10 +1,14 @@
-import { CircleHelp, Menu, Moon, X } from 'lucide-react'
+import { Menu, UserRound, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { Sidebar } from './Sidebar'
+import { BackendConnection } from './BackendConnection'
 
 const titles: Record<string, string> = {
   dashboard: 'Dashboard',
+  workspaces: 'Live workspaces',
+  projects: 'Source insights',
   repositories: 'Repositories',
   environments: 'Environments',
   assistant: 'AI Assistant',
@@ -19,6 +23,7 @@ export function AppShell() {
   const { pathname } = useLocation()
   const [, , section = '', sub] = pathname.split('/')
   const page = titles[section] ?? 'Dashboard'
+  const isSample = section !== 'workspaces' && section !== 'projects'
 
   useEffect(() => {
     if (!drawer) return
@@ -37,8 +42,8 @@ export function AppShell() {
       </a>
 
       {/* Permanent sidebar (desktop) */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[240px] lg:block">
-        <Sidebar />
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] lg:block">
+        <Sidebar isSample={isSample} />
       </aside>
 
       {/* Drawer (tablet / mobile) */}
@@ -51,7 +56,7 @@ export function AppShell() {
             onClick={() => setDrawer(false)}
           />
           <div className="absolute inset-y-0 left-0 w-[260px] shadow-panel">
-            <Sidebar onNavigate={() => setDrawer(false)} />
+            <Sidebar isSample={isSample} onNavigate={() => setDrawer(false)} />
             <button
               type="button"
               onClick={() => setDrawer(false)}
@@ -65,19 +70,19 @@ export function AppShell() {
         </div>
       )}
 
-      <div className="lg:pl-[240px]">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-obs-border bg-ivory/95 px-6 lg:px-8">
+      <div className="lg:pl-[248px]">
+        <header className="sticky top-0 z-20 flex h-[72px] items-center gap-4 border-b border-obs-border bg-surface px-5 sm:px-6 lg:px-9">
           <button
             type="button"
-            className="flex size-10 items-center justify-center rounded-control border border-obs-border bg-white lg:hidden"
+            className="flex size-10 items-center justify-center rounded-control border border-obs-border bg-surface-muted lg:hidden"
             aria-label="Open navigation"
             onClick={() => setDrawer(true)}
           >
             <Menu className="size-5" />
           </button>
 
-          <nav aria-label="Breadcrumb" className="hidden text-sm text-obs-muted sm:block">
-            Workspace <span aria-hidden>/</span>{' '}
+          <nav aria-label="Breadcrumb" className="min-w-0 text-sm text-obs-muted">
+            <span className="hidden sm:inline">Workspace <span aria-hidden>/</span>{' '}</span>
             {sub ? (
               <>
                 <Link to={`/app/${section}`} className="hover:text-obs-text">
@@ -102,34 +107,17 @@ export function AppShell() {
             )}
           </nav>
 
-          <div className="ml-auto flex items-center gap-3">
-            <button
-              type="button"
-              disabled
-              className="flex size-10 items-center justify-center rounded-control border border-obs-border bg-white text-obs-muted disabled:opacity-60"
-              aria-label="Theme (dark theme is not available yet)"
-              title="Dark theme is not available yet"
-            >
-              <Moon className="size-[18px]" />
-            </button>
-            <button
-              type="button"
-              className="flex size-10 items-center justify-center rounded-control border border-obs-border bg-white text-obs-muted hover:text-obs-text"
-              aria-label="Help"
-            >
-              <CircleHelp className="size-[18px]" />
-            </button>
-            <span
-              className="flex size-10 items-center justify-center rounded-full bg-ink text-sm font-bold text-mint"
-              role="img"
-              aria-label="Abhinay Kumar"
-            >
-              AK
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            {isSample && <span className="hidden rounded-full border border-obs-border bg-surface-muted px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-obs-muted xl:inline">Sample workspace</span>}
+            <BackendConnection />
+            <ThemeToggle />
+            <span className="flex size-10 items-center justify-center rounded-full border-2 border-mint/60 bg-ink text-sm font-bold text-mint" role="img" aria-label={isSample ? 'Sample account: Abhinay Kumar' : 'Your account'}>
+              {isSample ? 'AK' : <UserRound className="size-5" aria-hidden />}
             </span>
           </div>
         </header>
 
-        <main id="workspace-main" className="px-6 pb-16 pt-10 lg:px-8">
+        <main id="workspace-main" className="min-w-0 px-5 pb-20 pt-9 sm:px-6 lg:px-9 lg:pt-11">
           <Outlet />
         </main>
       </div>

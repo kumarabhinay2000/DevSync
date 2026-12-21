@@ -56,7 +56,7 @@ function Chip({ icon, children, tone }: { icon: ReactNode; children: ReactNode; 
     <span
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13.5px] font-medium',
-        tone === 'mint' ? 'border-mint bg-mint/50 text-ink' : 'border-obs-border bg-white',
+        tone === 'mint' ? 'border-mint bg-mint/50 text-ink' : 'border-obs-border bg-surface',
       )}
     >
       {icon}
@@ -135,7 +135,7 @@ function DetailView({ repo }: { repo: Repo }) {
 
   const indexState =
     status === 'indexing' ? (
-      <span className="inline-flex items-center gap-1.5 text-[#1d3fbf]">
+      <span className="inline-flex items-center gap-1.5 text-cobalt">
         <Loader className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />
         Building
       </span>
@@ -172,7 +172,7 @@ function DetailView({ repo }: { repo: Repo }) {
               <h1 className="font-mono text-[38px] font-bold leading-none tracking-[-0.02em] md:text-[40px]">
                 {repo.name}
               </h1>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[13px] font-medium text-obs-muted ring-1 ring-obs-border">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-[13px] font-medium text-obs-muted ring-1 ring-obs-border">
                 <Lock className="size-3.5" aria-hidden />
                 Private
               </span>
@@ -187,7 +187,7 @@ function DetailView({ repo }: { repo: Repo }) {
             type="button"
             disabled
             title="Illustrative data: there is no live GitHub repository behind this page"
-            className="inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-white px-4 text-[15px] font-semibold opacity-60"
+            className="inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-surface px-4 text-[15px] font-semibold opacity-60"
           >
             Open on GitHub
             <ExternalLink className="size-4" aria-hidden />
@@ -195,7 +195,7 @@ function DetailView({ repo }: { repo: Repo }) {
           <button
             type="button"
             aria-label="More actions"
-            className="flex size-11 items-center justify-center rounded-control border border-obs-border bg-white text-obs-muted hover:text-obs-text"
+            className="flex size-11 items-center justify-center rounded-control border border-obs-border bg-surface text-obs-muted hover:text-obs-text"
           >
             <MoreHorizontal className="size-5" aria-hidden />
           </button>
@@ -237,7 +237,7 @@ function DetailView({ repo }: { repo: Repo }) {
         <section
           id="stages"
           aria-labelledby="stages-title"
-          className="scroll-mt-24 rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+          className="scroll-mt-24 rounded-2xl border border-obs-border bg-surface p-6 shadow-soft"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="stages-title" className="flex items-center gap-3 text-[24px] font-bold tracking-[-0.02em]">
@@ -301,7 +301,7 @@ function DetailView({ repo }: { repo: Repo }) {
                   type="button"
                   disabled={cancelRequested}
                   onClick={() => setCancelRequested(true)}
-                  className="inline-flex h-11 items-center rounded-control border border-obs-border bg-white px-5 text-[15px] font-semibold transition-colors hover:bg-ivory disabled:opacity-60"
+                  className="inline-flex h-11 items-center rounded-control border border-obs-border bg-surface px-5 text-[15px] font-semibold transition-colors hover:bg-ivory disabled:opacity-60"
                 >
                   {cancelRequested ? 'Cancellation requested' : 'Cancel indexing'}
                 </button>
@@ -359,7 +359,7 @@ function DetailView({ repo }: { repo: Repo }) {
 
           <ol className="mt-7 flex flex-col gap-5 rounded-xl bg-ink-raised px-5 py-6 sm:flex-row sm:items-start">
             <Flow
-              tone="bg-white text-cobalt"
+              tone="bg-surface text-cobalt"
               icon={<FolderGit2 className="size-7" strokeWidth={1.7} aria-hidden />}
               title="Source"
               body="Your repository at this commit"
@@ -415,7 +415,7 @@ function DetailView({ repo }: { repo: Repo }) {
 
         <aside
           aria-labelledby="context-title"
-          className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+          className="rounded-2xl border border-obs-border bg-surface p-6 shadow-soft"
         >
           <h2 id="context-title" className="text-[22px] font-bold tracking-[-0.02em]">
             Index context
@@ -472,7 +472,7 @@ export function RepositoryDetailPage() {
         </p>
         <Link
           to="/app/repositories"
-          className="mt-6 inline-flex h-11 items-center rounded-control border border-obs-border bg-white px-5 text-sm font-semibold hover:bg-obs-selected"
+          className="mt-6 inline-flex h-11 items-center rounded-control border border-obs-border bg-surface px-5 text-sm font-semibold hover:bg-obs-selected"
         >
           Back to Repositories
         </Link>

@@ -43,9 +43,46 @@
   --color-obs-muted: #64706d;
   --color-cobalt: #275dff;
   --color-cobalt-hover: #1d4de0;
+  --color-cobalt-foreground: #ffffff;
   --color-mint: #bae4d0;
   --color-obs-selected: #e8eeff;
   --color-obs-border: #dce1dc;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #0b1220;
+  --color-surface: #121d2b;
+  --color-surface-muted: #1c2b3c;
+  --color-foreground: #f1f5f9;
+  --color-muted-foreground: #c5d1df;
+  --color-border: #405066;
+  --color-primary: #a5c3ff;
+  --color-primary-hover: #c0d4ff;
+  --color-primary-foreground: #0b1220;
+  --color-selected: #203a61;
+  --color-focus-ring: #a5c3ff;
+  --color-success: #96e5b1;
+  --color-success-bg: #173b2c;
+  --color-warning: #ffdda1;
+  --color-warning-bg: #433118;
+  --color-danger: #ffadad;
+  --color-danger-bg: #47272c;
+  --color-ink: #080f19;
+  --color-ink-raised: #162434;
+  --color-ink-border: #2b3d50;
+  --color-ink-muted: #b4c1ce;
+  --color-ivory: #0d1622;
+  --color-obs-text: #edf4f6;
+  --color-obs-muted: #adbec7;
+  --color-cobalt: #a5bfff;
+  --color-cobalt-hover: #c1d2ff;
+  --color-cobalt-foreground: #0b1220;
+  --color-mint: #a8e6ca;
+  --color-obs-selected: #213a5a;
+  --color-obs-border: #304253;
+  --shadow-panel: 0 16px 40px -18px rgb(0 0 0 / 0.55);
+  --shadow-soft: 0 8px 28px -18px rgb(0 0 0 / 0.55);
 }
 
 @layer base {
@@ -59,6 +96,10 @@
     font-size: 16px;
     line-height: 1.625;
     -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-selected);
+    color: var(--color-foreground);
   }
   :focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -76,6 +117,22 @@
     }
   }
 }
+
+/* Fixed-color illustration and status details retain legibility in both modes. */
+[data-theme='dark'] .bg-primary.text-white,
+[data-theme='dark'] .bg-cobalt.text-white,
+[data-theme='dark'] .bg-foreground.text-white {
+  color: var(--color-primary-foreground);
+}
+[data-theme='dark'] .text-ink {
+  color: var(--color-ink);
+}
+[data-theme='dark'] .tok-kw { color: #c9a7ff; }
+[data-theme='dark'] .tok-type { color: #8bd5e8; }
+[data-theme='dark'] .tok-str { color: #8ee8bc; }
+[data-theme='dark'] .tok-fn { color: #a5c3ff; }
+[data-theme='dark'] .tok-com { color: #aebcc9; }
+[data-theme='dark'] .tok-ann { color: #ffd18a; }
 
 @layer components {
   .container-page {

@@ -1,14 +1,15 @@
 import {
   Building2,
   ChevronsUpDown,
-  ChevronUp,
   CreditCard,
   FolderGit2,
   Layers,
   LayoutDashboard,
+  Building2 as WorkspaceIcon,
   Plug,
   Settings,
   Sparkles,
+  UserRound,
   Users,
 } from 'lucide-react'
 import { NavLink } from 'react-router'
@@ -16,23 +17,22 @@ import { cn } from '@/lib/utils'
 
 function ObservatoryMark() {
   return (
-    <svg viewBox="0 0 32 32" className="size-8 shrink-0" role="img" aria-label="DevSync AI">
-      <rect width="32" height="32" rx="8" fill="#275DFF" />
+    <svg viewBox="0 0 32 32" className="size-8 shrink-0" role="img" aria-label="Baseline">
+      <path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z" fill="none" stroke="#00C4CA" strokeWidth="2" strokeLinejoin="round" />
       <path
-        d="M12 11l-5 5 5 5M20 11l5 5-5 5"
+        d="m3 9.5 13 7.5 13-7.5M16 17v13"
         fill="none"
-        stroke="#fff"
-        strokeWidth="2.4"
-        strokeLinecap="round"
+        stroke="#00C4CA"
+        strokeWidth="2"
         strokeLinejoin="round"
       />
-      <path d="M17.5 9l-3 14" stroke="#BAE4D0" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   )
 }
 
 const workspaceNav = [
   { to: '/app/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/app/workspaces', label: 'Live workspaces', icon: WorkspaceIcon },
   { to: '/app/repositories', label: 'Repositories', icon: FolderGit2 },
   { to: '/app/environments', label: 'Environments', icon: Layers },
   { to: '/app/assistant', label: 'AI Assistant', icon: Sparkles },
@@ -77,27 +77,23 @@ function NavItem({
   )
 }
 
-export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+export function Sidebar({ onNavigate, isSample = true }: { onNavigate?: () => void; isSample?: boolean }) {
   return (
     <div className="flex h-full w-full flex-col bg-ink px-4 pb-4 pt-5 text-white">
       <div className="flex items-center gap-2.5 px-1">
         <ObservatoryMark />
-        <span className="text-[19px] font-bold tracking-tight">DevSync AI</span>
+        <span className="text-[19px] font-bold tracking-tight">Baseline</span>
       </div>
 
-      <button
-        type="button"
-        className="mt-6 flex w-full items-center justify-between rounded-control border border-ink-border bg-ink-raised px-3 py-2.5 text-left transition-colors hover:border-ink-muted/50"
-        aria-label="Switch workspace, current workspace Acme Engineering"
-      >
+      <div className="mt-6 flex w-full items-center justify-between rounded-control border border-ink-border bg-ink-raised px-3 py-2.5 text-left">
         <span className="flex min-w-0 items-center gap-2.5">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-ink text-mint">
             <Building2 className="size-4" aria-hidden />
           </span>
-          <span className="truncate text-sm font-semibold">Acme Engineering</span>
+          <span className="truncate text-sm font-semibold">{isSample ? 'Acme Engineering' : 'Live workspaces'}</span>
         </span>
-        <ChevronsUpDown className="size-4 shrink-0 text-ink-muted" aria-hidden />
-      </button>
+        {isSample && <ChevronsUpDown className="size-4 shrink-0 text-ink-muted" aria-hidden />}
+      </div>
 
       <nav aria-label="Workspace" className="mt-8 flex-1">
         <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
@@ -117,25 +113,20 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           ))}
         </ul>
 
-        <p className="mt-4 flex items-center gap-2 px-3 text-xs text-ink-muted">
+        {isSample && <p className="mt-4 flex items-center gap-2 px-3 text-xs text-ink-muted">
           <span className="size-2 rounded-full bg-mint" aria-hidden />
-          GitHub connected
-        </p>
+          Sample GitHub workspace
+        </p>}
 
-        <button
-          type="button"
-          aria-label="Account menu for Abhinay Kumar"
-          className="mt-4 flex w-full items-center gap-3 rounded-control bg-ink-raised px-3 py-3 text-left transition-colors hover:bg-ink-border"
-        >
+        <div className="mt-4 flex w-full items-center gap-3 rounded-control bg-ink-raised px-3 py-3 text-left">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mint text-sm font-bold text-ink">
-            AK
+            {isSample ? 'AK' : <UserRound className="size-5" aria-hidden />}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold">Abhinay Kumar</span>
-            <span className="block truncate text-xs text-ink-muted">Workspace admin</span>
+            <span className="block truncate text-sm font-semibold">{isSample ? 'Abhinay Kumar' : 'Your account'}</span>
+            <span className="block truncate text-xs text-ink-muted">{isSample ? 'Sample workspace admin' : 'Live workspace access'}</span>
           </span>
-          <ChevronUp className="size-4 shrink-0 text-ink-muted" aria-hidden />
-        </button>
+        </div>
       </div>
     </div>
   )

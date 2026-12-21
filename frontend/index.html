@@ -1,14 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var theme = localStorage.getItem('devsync-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) { /* Light theme remains available without storage. */ }
+    </script>
     <meta
       name="description"
-      content="DevSync AI helps developers understand repositories with source-linked answers, controlled tool access and human-reviewed changes."
+      content="Baseline helps developers understand repositories with source-linked answers, controlled tool access and human-reviewed changes."
     />
-    <title>DevSync AI — Understand your code. Build with confidence.</title>
+    <title>Baseline — Understand your code. Build with confidence.</title>
   </head>
   <body>
     <div id="root"></div>

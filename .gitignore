@@ -47,6 +47,8 @@ env/
 .ruff_cache/
 .coverage
 htmlcov/
+test-results/
+playwright-report/
 
 # Editor & IDE directories
 .vscode/

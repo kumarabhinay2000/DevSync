@@ -37,7 +37,7 @@ function Marker({ n, active, onClick }: { n: number; active: boolean; onClick: (
 
 function FlowTile({ icon, title, body }: { icon: ReactNode; title: string; body: string }) {
   return (
-    <li className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl bg-white px-3 py-3 ring-1 ring-obs-border">
+    <li className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl bg-surface px-3 py-3 ring-1 ring-obs-border">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-obs-selected text-cobalt">
         {icon}
       </span>
@@ -67,8 +67,8 @@ function CitationCard({ c, active, onClick }: { c: Citation; active: boolean; on
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'flex w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left transition-colors',
-        active ? 'border-[#3F9E78] bg-mint/40' : 'border-obs-border bg-white hover:bg-ivory',
+        'flex min-w-0 w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left transition-colors',
+        active ? 'border-[#3F9E78] bg-mint/40' : 'border-obs-border bg-surface hover:bg-ivory',
       )}
     >
       <span
@@ -131,7 +131,7 @@ export function ChatPane({
   return (
     <section
       aria-labelledby="chat-title"
-      className="flex min-w-0 flex-col rounded-2xl border border-obs-border bg-white shadow-soft"
+      className="flex min-w-0 flex-col rounded-2xl border border-obs-border bg-surface shadow-soft"
     >
       <header className="border-b border-obs-border px-6 py-4">
         <h2 id="chat-title" className="text-[22px] font-bold tracking-[-0.02em]">
@@ -162,7 +162,7 @@ export function ChatPane({
             <div className="flex items-start gap-3.5">
               <BrandMark className="size-9" />
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-obs-muted">DevSync AI</p>
+                <p className="text-[13px] font-semibold text-obs-muted">Baseline</p>
                 <p className="mt-1 text-[18px] font-bold leading-snug tracking-[-0.01em]">{conv.lead}</p>
 
                 {conv.flow && (
@@ -269,7 +269,7 @@ export function ChatPane({
             <div key={m.id} className="flex items-start gap-3.5">
               <BrandMark className="size-9" />
               <div>
-                <p className="text-[13px] font-semibold text-obs-muted">DevSync AI</p>
+                <p className="text-[13px] font-semibold text-obs-muted">Baseline</p>
                 {m.pending ? (
                   <p className="mt-1.5 flex items-center gap-3 font-mono text-[13.5px] text-obs-muted">
                     <span className="flex gap-1" aria-hidden>
@@ -297,7 +297,7 @@ export function ChatPane({
 
       {/* Composer */}
       <div className="border-t border-obs-border p-5">
-        <div className="flex items-end gap-3 rounded-xl border border-obs-border bg-white p-3 focus-within:border-cobalt">
+        <div className="flex items-end gap-3 rounded-xl border border-obs-border bg-surface p-3 focus-within:border-cobalt">
           <label className="flex-1">
             <span className="sr-only">Ask about this repository</span>
             <textarea

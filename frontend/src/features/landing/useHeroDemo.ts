@@ -58,7 +58,8 @@ export function useHeroDemo(question: string) {
       at(800, tick)
     }
 
-    run()
+    // Let the complete answer and source read clearly before the walkthrough begins.
+    at(5000, run)
     return () => {
       alive = false
       timers.forEach((t) => window.clearTimeout(t))

@@ -28,7 +28,7 @@ export function EnvironmentsPage() {
           aria-expanded={guideOpen}
           aria-controls="env-guide"
           onClick={() => setGuideOpen((o) => !o)}
-          className="inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-white px-4 text-[15px] font-semibold transition-colors hover:bg-obs-selected"
+          className="inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-surface px-4 text-[15px] font-semibold transition-colors hover:bg-obs-selected"
         >
           <Info className="size-4" aria-hidden />
           Environment guide
@@ -45,7 +45,7 @@ export function EnvironmentsPage() {
       {guideOpen && (
         <dl
           id="env-guide"
-          className="mt-4 grid gap-4 rounded-xl border border-obs-border bg-white p-5 text-[14.5px] md:grid-cols-3"
+          className="mt-4 grid gap-4 rounded-xl border border-obs-border bg-surface p-5 text-[14.5px] md:grid-cols-3"
         >
           {[
             ['Development', 'Where changes are built and explored.'],

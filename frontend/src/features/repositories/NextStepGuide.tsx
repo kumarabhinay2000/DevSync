@@ -31,7 +31,7 @@ const steps: { icon: ReactNode; tone: string; title: string; body: string }[] = 
 
 export function NextStepGuide() {
   return (
-    <section aria-labelledby="next-title" className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft">
+    <section aria-labelledby="next-title" className="rounded-2xl border border-obs-border bg-surface p-6 shadow-soft">
       <h2 id="next-title" className="text-[22px] font-bold tracking-[-0.02em]">
         Your next step, made clear
       </h2>

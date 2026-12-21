@@ -41,7 +41,7 @@ export function Inspector({ repo }: { repo: Repo }) {
   return (
     <aside
       aria-label="Selected repository"
-      className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft xl:sticky xl:top-24"
+      className="rounded-2xl border border-obs-border bg-surface p-6 shadow-soft xl:sticky xl:top-24"
     >
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-obs-muted">Selected repository</p>
 
@@ -109,7 +109,7 @@ export function Inspector({ repo }: { repo: Repo }) {
         {canAsk ? (
           <Link
             to="/app/assistant"
-            className="inline-flex h-12 w-full items-center justify-center rounded-control border border-obs-border bg-white text-[15.5px] font-semibold transition-colors hover:bg-obs-selected"
+            className="inline-flex h-12 w-full items-center justify-center rounded-control border border-obs-border bg-surface text-[15.5px] font-semibold transition-colors hover:bg-obs-selected"
           >
             Open AI Assistant
           </Link>
@@ -117,7 +117,7 @@ export function Inspector({ repo }: { repo: Repo }) {
           <button
             type="button"
             disabled
-            className="inline-flex h-12 w-full items-center justify-center rounded-control border border-obs-border bg-white text-[15.5px] font-semibold opacity-50"
+            className="inline-flex h-12 w-full items-center justify-center rounded-control border border-obs-border bg-surface text-[15.5px] font-semibold opacity-50"
           >
             Open AI Assistant
           </button>

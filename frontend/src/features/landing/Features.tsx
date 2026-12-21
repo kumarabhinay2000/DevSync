@@ -24,8 +24,8 @@ type PanelProps = {
 
 function Panel({ title, description, className, delay, icon: Icon, children }: PanelProps) {
   return (
-    <Reveal className={cn('flex', className)} delay={delay}>
-      <article className="flex w-full flex-col rounded-dialog border border-border bg-surface p-7 shadow-soft transition-shadow hover:shadow-panel">
+    <Reveal className={cn('flex min-w-0', className)} delay={delay}>
+      <article className="flex min-w-0 w-full flex-col overflow-hidden rounded-dialog border border-border bg-surface p-5 shadow-soft transition-shadow hover:shadow-panel sm:p-7">
         {Icon && (
           <span className="mb-5 flex size-11 items-center justify-center rounded-control bg-selected text-primary">
             <Icon className="size-5" strokeWidth={1.8} aria-hidden />
@@ -167,7 +167,7 @@ export function Features() {
           description="Explore, ask, and review with purpose-built tools for real development work."
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-12">
+        <div className="mt-14 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-12">
           <Panel
             className="lg:col-span-7"
             title="Answers you can verify"

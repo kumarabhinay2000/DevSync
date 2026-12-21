@@ -124,7 +124,7 @@ function DetailView({ env }: { env: Environment }) {
           aria-expanded={guideOpen}
           aria-controls="config-guide"
           onClick={() => setGuideOpen((o) => !o)}
-          className="inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-white px-4 text-[15px] font-semibold transition-colors hover:bg-obs-selected"
+          className="inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-surface px-4 text-[15px] font-semibold transition-colors hover:bg-obs-selected"
         >
           <Info className="size-4" aria-hidden />
           Configuration guide
@@ -132,7 +132,7 @@ function DetailView({ env }: { env: Environment }) {
       </div>
 
       {guideOpen && (
-        <p id="config-guide" className="mt-4 rounded-xl border border-obs-border bg-white px-5 py-4 text-[14.5px] text-obs-muted">
+        <p id="config-guide" className="mt-4 rounded-xl border border-obs-border bg-surface px-5 py-4 text-[14.5px] text-obs-muted">
           This page shows which repository and branch an environment is mapped to, and example non-secret
           configuration. It is read-only: nothing here is applied, and no service is started or changed.
         </p>
@@ -155,7 +155,7 @@ function DetailView({ env }: { env: Environment }) {
         <section
           id="mapping"
           aria-labelledby="mapping-title"
-          className="scroll-mt-24 rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+          className="scroll-mt-24 rounded-2xl border border-obs-border bg-surface p-6 shadow-soft"
         >
           <h2 id="mapping-title" className="text-[24px] font-bold tracking-[-0.02em]">
             Repository mapping
@@ -163,7 +163,7 @@ function DetailView({ env }: { env: Environment }) {
           <p className="mt-1 text-[15px] text-obs-muted">Source repository and branch mapped to this environment.</p>
 
           <div className="mt-6 flex flex-col items-stretch gap-3 rounded-2xl bg-ivory p-5 sm:flex-row sm:items-center">
-            <div className="flex flex-1 items-center gap-4 rounded-xl bg-white px-4 py-4 ring-1 ring-obs-border">
+            <div className="flex flex-1 items-center gap-4 rounded-xl bg-surface px-4 py-4 ring-1 ring-obs-border">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-obs-selected text-cobalt">
                 <FolderGit2 className="size-6" aria-hidden />
               </span>
@@ -177,7 +177,7 @@ function DetailView({ env }: { env: Environment }) {
 
             <div className="flex shrink-0 flex-col items-center gap-1.5 px-1">
               <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-obs-muted">Branch mapping</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-obs-border bg-white px-3.5 py-1.5 font-mono text-[14px] font-semibold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-obs-border bg-surface px-3.5 py-1.5 font-mono text-[14px] font-semibold">
                 <GitBranch className="size-4 text-obs-muted" aria-hidden />
                 {env.branch}
               </span>
@@ -185,7 +185,7 @@ function DetailView({ env }: { env: Environment }) {
 
             <Arrow />
 
-            <div className="flex flex-1 items-center gap-4 rounded-xl bg-white px-4 py-4 ring-1 ring-obs-border">
+            <div className="flex flex-1 items-center gap-4 rounded-xl bg-surface px-4 py-4 ring-1 ring-obs-border">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-mint text-ink">
                 <Icon className="size-6" aria-hidden />
               </span>
@@ -279,7 +279,7 @@ function DetailView({ env }: { env: Environment }) {
         <section
           id="config"
           aria-labelledby="config-title"
-          className="scroll-mt-24 rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+          className="scroll-mt-24 rounded-2xl border border-obs-border bg-surface p-6 shadow-soft"
         >
           <h2 id="config-title" className="text-[24px] font-bold tracking-[-0.02em]">
             Non-secret configuration
@@ -319,7 +319,7 @@ function DetailView({ env }: { env: Environment }) {
 
         <section
           aria-labelledby="next-title"
-          className="flex flex-col rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+          className="flex flex-col rounded-2xl border border-obs-border bg-surface p-6 shadow-soft"
         >
           <h2 id="next-title" className="text-[24px] font-bold tracking-[-0.02em]">
             What to check next
@@ -368,7 +368,7 @@ function DetailView({ env }: { env: Environment }) {
             </p>
           </div>
         </div>
-        <span className="rounded-full border border-obs-border bg-white px-3.5 py-1 text-[13.5px] font-semibold text-obs-muted">
+        <span className="rounded-full border border-obs-border bg-surface px-3.5 py-1 text-[13.5px] font-semibold text-obs-muted">
           Read-only example
         </span>
       </section>
@@ -389,7 +389,7 @@ export function EnvironmentDetailPage() {
         </p>
         <Link
           to="/app/environments"
-          className="mt-6 inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-white px-5 text-sm font-semibold hover:bg-obs-selected"
+          className="mt-6 inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-surface px-5 text-sm font-semibold hover:bg-obs-selected"
         >
           <ArrowRight className="size-4 rotate-180" aria-hidden />
           All environments

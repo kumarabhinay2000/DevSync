@@ -104,7 +104,7 @@ export function StructurePanel({ tree, initialFile }: { tree: FileNode; initialF
     <section
       id="structure"
       aria-labelledby="structure-title"
-      className="scroll-mt-24 rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+      className="scroll-mt-24 rounded-2xl border border-obs-border bg-surface p-6 shadow-soft"
     >
       <div className="flex items-center justify-between">
         <h2 id="structure-title" className="text-[24px] font-bold tracking-[-0.02em]">

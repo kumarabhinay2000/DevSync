@@ -19,7 +19,7 @@ export function ConversationList({
   return (
     <aside
       aria-labelledby="convs-title"
-      className="flex flex-col rounded-2xl border border-obs-border bg-white p-5 shadow-soft"
+      className="flex flex-col rounded-2xl border border-obs-border bg-surface p-5 shadow-soft"
     >
       <h2 id="convs-title" className="text-[20px] font-bold tracking-[-0.01em]">
         Your conversations

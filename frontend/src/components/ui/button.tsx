@@ -12,7 +12,7 @@ const buttonVariants = cva(
         secondary:
           'border border-border bg-surface text-foreground hover:bg-surface-muted',
         ghost: 'text-foreground hover:bg-surface-muted',
-        inverse: 'bg-white text-foreground hover:bg-selected',
+        inverse: 'bg-surface text-foreground hover:bg-selected',
         link: 'text-foreground hover:text-primary',
       },
       size: {

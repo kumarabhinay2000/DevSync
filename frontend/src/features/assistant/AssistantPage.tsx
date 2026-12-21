@@ -65,7 +65,7 @@ export function AssistantPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1480px]">
+    <div className="mx-auto min-w-0 max-w-[1480px]">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cobalt">Repository intelligence</p>
@@ -81,7 +81,7 @@ export function AssistantPage() {
             <FolderGit2 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-cobalt" aria-hidden />
             <select
               defaultValue={REPO}
-              className="h-11 appearance-none rounded-control border border-obs-border bg-white pl-9 pr-9 font-mono text-[14.5px] font-semibold focus:border-cobalt"
+              className="h-11 appearance-none rounded-control border border-obs-border bg-surface pl-9 pr-9 font-mono text-[14.5px] font-semibold focus:border-cobalt"
             >
               <option value={REPO}>{REPO}</option>
               <option disabled>web-client — indexing</option>
@@ -90,7 +90,7 @@ export function AssistantPage() {
             <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-obs-muted" aria-hidden />
           </label>
 
-          <span className="inline-flex h-11 items-center gap-1.5 rounded-control border border-obs-border bg-white px-3.5 font-mono text-[14px] font-medium">
+          <span className="inline-flex h-11 items-center gap-1.5 rounded-control border border-obs-border bg-surface px-3.5 font-mono text-[14px] font-medium">
             <GitBranch className="size-4 text-obs-muted" aria-hidden />
             {BRANCH}
           </span>
@@ -99,7 +99,7 @@ export function AssistantPage() {
             type="button"
             onClick={() => copy('rev', REVISION)}
             aria-label={`Copy indexed revision ${REVISION}`}
-            className="inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-white px-3.5 font-mono text-[14px] font-medium transition-colors hover:bg-obs-selected"
+            className="inline-flex h-11 items-center gap-2 rounded-control border border-obs-border bg-surface px-3.5 font-mono text-[14px] font-medium transition-colors hover:bg-obs-selected"
           >
             {REVISION}
             {copied === 'rev' ? <Check className="size-4 text-success" aria-hidden /> : <Copy className="size-4 text-obs-muted" aria-hidden />}
@@ -107,12 +107,12 @@ export function AssistantPage() {
 
           <span className="inline-flex h-11 items-center gap-1.5 rounded-control bg-success-bg px-3.5 text-[14px] font-semibold text-success">
             <CheckCircle2 className="size-4" aria-hidden />
-            Index ready
+            Sample index ready
           </span>
         </div>
       </div>
 
-      <div className="mt-8 grid items-stretch gap-5 xl:grid-cols-[250px_minmax(0,1fr)_470px]">
+      <div className="mt-8 grid min-w-0 grid-cols-1 items-stretch gap-5 xl:grid-cols-[250px_minmax(0,1fr)_470px]">
         <ConversationList items={items} activeId={activeId} onSelect={select} onNew={newConversation} />
         <ChatPane
           key={activeId}
@@ -128,7 +128,7 @@ export function AssistantPage() {
 
       <p className="mt-8 flex items-center gap-2 text-[13px] text-obs-muted">
         <ShieldCheck className="size-4" aria-hidden />
-        Project permissions apply to every source and tool request.
+        Illustrative conversations and sources; live project access is not connected yet.
       </p>
     </div>
   )

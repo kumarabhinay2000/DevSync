@@ -14,7 +14,7 @@ const label: Record<StageState, string> = {
 
 const labelTone: Record<StageState, string> = {
   complete: 'text-success',
-  running: 'text-[#1d3fbf]',
+  running: 'text-cobalt',
   waiting: 'text-obs-muted',
   failed: 'text-warning',
 }
@@ -31,7 +31,7 @@ function Marker({ state }: { state: StageState }) {
     return (
       <span className="relative flex size-9 items-center justify-center">
         <span className="absolute inset-0 animate-ping rounded-full bg-cobalt/25 motion-reduce:animate-none" aria-hidden />
-        <span className="relative flex size-9 items-center justify-center rounded-full border-[3px] border-cobalt bg-white">
+        <span className="relative flex size-9 items-center justify-center rounded-full border-[3px] border-cobalt bg-surface">
           <span className="size-3 rounded-full bg-cobalt" />
         </span>
       </span>
@@ -44,7 +44,7 @@ function Marker({ state }: { state: StageState }) {
       </span>
     )
   }
-  return <span className="block size-9 rounded-full border-2 border-obs-border bg-white" aria-hidden />
+  return <span className="block size-9 rounded-full border-2 border-obs-border bg-surface" aria-hidden />
 }
 
 export function StageTimeline({ stages }: { stages: Stage[] }) {

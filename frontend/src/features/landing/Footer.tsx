@@ -69,7 +69,7 @@ export function Footer() {
           </p>
           <Link
             to="/app/dashboard"
-            className="mt-5 inline-flex h-11 items-center gap-2 rounded-control bg-mint px-5 text-[15px] font-semibold text-ink transition-colors hover:bg-white"
+            className="mt-5 inline-flex h-11 items-center gap-2 rounded-control bg-mint px-5 text-[15px] font-semibold text-ink transition-colors hover:bg-mint/80"
           >
             <FolderGit2 className="size-4" aria-hidden />
             Connect repository

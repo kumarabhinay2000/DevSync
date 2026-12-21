@@ -72,9 +72,9 @@ export function CodeBlock({
                     'w-12 select-none border-r py-0 pr-3 text-right align-top tabular-nums transition-colors duration-700',
                     cited
                       ? mint
-                        ? 'border-[#2E8B66] text-[#1f6b4d]'
+                        ? 'border-success text-success'
                         : 'border-primary text-primary'
-                      : 'border-transparent text-slate-500',
+                      : 'border-transparent text-muted-foreground',
                   )}
                   aria-hidden
                 >

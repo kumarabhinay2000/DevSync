@@ -37,7 +37,7 @@ export function RepositoriesPage() {
           <p className="flex items-center gap-2.5 text-[14px] font-medium">
             <GitHubMark />
             <span className="size-2 rounded-full bg-success" aria-hidden />
-            GitHub connected · Acme Engineering
+            Example GitHub workspace · Acme Engineering
           </p>
           <Link
             to="/app/repositories/connect"

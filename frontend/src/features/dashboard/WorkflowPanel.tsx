@@ -20,7 +20,7 @@ function Tile({
   caption: string
 }) {
   return (
-    <li className="flex min-w-0 flex-1 flex-col items-center rounded-xl border border-obs-border bg-white px-4 py-6 text-center">
+    <li className="flex min-w-0 flex-1 flex-col items-center rounded-xl border border-obs-border bg-surface px-4 py-6 text-center">
       <span className={`flex size-[72px] items-center justify-center rounded-2xl ${tone}`}>{icon}</span>
       <p className="mt-4 text-[17px] font-bold">{title}</p>
       <p className="mt-0.5 font-mono text-[13px] text-obs-muted">{caption}</p>
@@ -31,7 +31,7 @@ function Tile({
 /** Thin connector; the moving dots are decorative only. */
 function Arrow() {
   return (
-    <li aria-hidden className="hidden shrink-0 items-center sm:flex">
+    <li aria-hidden className="hidden shrink-0 items-center 2xl:flex">
       <svg width="52" height="14" viewBox="0 0 52 14">
         <line x1="0" y1="7" x2="44" y2="7" stroke="#DCE1DC" strokeWidth="2" />
         <line x1="0" y1="7" x2="44" y2="7" stroke="#275DFF" strokeWidth="3.4" className="flow-dots" />
@@ -45,7 +45,7 @@ export function WorkflowPanel() {
   return (
     <section
       aria-labelledby="workflow-title"
-      className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+      className="min-w-0 overflow-hidden rounded-2xl border border-obs-border bg-surface p-5 shadow-soft sm:p-6"
     >
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-obs-muted">
         How your workspace connects
@@ -54,7 +54,7 @@ export function WorkflowPanel() {
         From your code to a useful answer
       </h2>
 
-      <ol className="mt-6 flex flex-col items-stretch gap-3 rounded-2xl bg-ivory p-4 sm:flex-row sm:items-center">
+      <ol className="mt-6 flex min-w-0 flex-col items-stretch gap-3 rounded-2xl bg-ivory p-4 2xl:flex-row 2xl:items-center">
         <Tile
           tone="bg-obs-selected text-cobalt"
           icon={<FolderGit2 className="size-9" strokeWidth={1.6} aria-hidden />}
@@ -108,7 +108,7 @@ export function WorkflowPanel() {
         <div className="flex gap-2.5">
           <Link
             to="/app/repositories"
-            className="inline-flex h-10 items-center rounded-control border border-obs-border bg-white px-4 text-sm font-semibold transition-colors hover:bg-obs-selected"
+            className="inline-flex h-10 items-center rounded-control border border-obs-border bg-surface px-4 text-sm font-semibold transition-colors hover:bg-obs-selected"
           >
             Open repository
           </Link>

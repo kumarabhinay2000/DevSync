@@ -1,6 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { CursorGlobe } from '@/components/ui/CursorGlobe'
 import { AppShell } from '@/features/app/AppShell'
 import { PageStub } from '@/features/app/PageStub'
+import { LiveWorkspacesPage } from '@/features/app/LiveWorkspacesPage'
+import { LiveAuthProvider } from '@/features/app/LiveAuthProvider'
+import { LoginPage } from '@/features/app/LoginPage'
+import { InsightsPage } from '@/features/insights/InsightsPage'
 import { AssistantPage } from '@/features/assistant/AssistantPage'
 import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { EnvironmentsPage } from '@/features/environments/EnvironmentsPage'
@@ -12,26 +17,33 @@ import { RepositoryDetailPage } from '@/features/repositories/detail/RepositoryD
 export default function App() {
   return (
     <BrowserRouter>
+      <LiveAuthProvider>
+      <CursorGlobe />
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<LoginPage register />} />
 
         <Route path="/app" element={<AppShell />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="workspaces" element={<LiveWorkspacesPage />} />
+          <Route path="projects/:projectId/insights" element={<InsightsPage />} />
           <Route path="repositories" element={<RepositoriesPage />} />
-          <Route path="repositories/connect" element={<PageStub title="Connect repository" page="06" />} />
+          <Route path="repositories/connect" element={<PageStub title="Connect repository" />} />
           <Route path="repositories/:repoId" element={<RepositoryDetailPage />} />
           <Route path="environments" element={<EnvironmentsPage />} />
           <Route path="environments/:envId" element={<EnvironmentDetailPage />} />
           <Route path="assistant" element={<AssistantPage />} />
-          <Route path="team" element={<PageStub title="Team members" page="12" />} />
-          <Route path="billing" element={<PageStub title="Billing & usage" page="13" />} />
-          <Route path="integrations" element={<PageStub title="Integrations" page="16" />} />
-          <Route path="settings" element={<PageStub title="Settings" page="17" />} />
+          <Route path="team" element={<PageStub title="Team members" />} />
+          <Route path="billing" element={<PageStub title="Billing & usage" />} />
+          <Route path="integrations" element={<PageStub title="Integrations" />} />
+          <Route path="settings" element={<PageStub title="Settings" />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </LiveAuthProvider>
     </BrowserRouter>
   )
 }

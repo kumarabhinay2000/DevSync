@@ -13,7 +13,7 @@ export function StatusBadge({ status }: { status: RepoStatus }) {
   }
   if (status === 'indexing') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-obs-selected px-3 py-1 text-[14px] font-semibold text-[#1d3fbf]">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-obs-selected px-3 py-1 text-[14px] font-semibold text-cobalt">
         <Loader className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />
         Indexing
       </span>

@@ -6,7 +6,7 @@ const events = [
   {
     icon: Loader,
     spin: true,
-    tone: 'text-[#1d3fbf] bg-obs-selected',
+    tone: 'text-cobalt bg-obs-selected',
     text: 'web-client indexing started',
     time: '2 min ago',
   },
@@ -23,7 +23,7 @@ export function ActivityTimeline() {
   return (
     <section
       aria-labelledby="activity-title"
-      className="flex flex-col rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+      className="flex flex-col rounded-2xl border border-obs-border bg-surface p-6 shadow-soft"
     >
       <h2 id="activity-title" className="text-[24px] font-bold tracking-[-0.02em]">
         Recent activity

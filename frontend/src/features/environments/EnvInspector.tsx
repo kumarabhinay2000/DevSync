@@ -29,7 +29,7 @@ export function EnvInspector({ env }: { env: Environment }) {
   return (
     <aside
       aria-label="Selected environment"
-      className="rounded-2xl border border-obs-border bg-white p-6 shadow-soft"
+      className="rounded-2xl border border-obs-border bg-surface p-6 shadow-soft"
     >
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-obs-muted">Selected environment</p>
 
@@ -71,7 +71,7 @@ export function EnvInspector({ env }: { env: Environment }) {
 
       <Link
         to={`/app/environments/${env.id}`}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-control border border-obs-border bg-white text-[15.5px] font-semibold transition-colors hover:bg-obs-selected"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-control border border-obs-border bg-surface text-[15.5px] font-semibold transition-colors hover:bg-obs-selected"
       >
         Open environment details
       </Link>
