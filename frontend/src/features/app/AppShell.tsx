@@ -1,6 +1,7 @@
 import { Menu, UserRound, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { Sidebar } from './Sidebar'
 import { BackendConnection } from './BackendConnection'
@@ -118,7 +119,10 @@ export function AppShell() {
         </header>
 
         <main id="workspace-main" className="min-w-0 px-5 pb-20 pt-9 sm:px-6 lg:px-9 lg:pt-11">
-          <Outlet />
+          {/* Keyed by route so a crash on one page doesn't keep showing the error after navigating away. */}
+          <ErrorBoundary key={pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </main>
       </div>
     </div>

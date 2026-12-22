@@ -1,5 +1,8 @@
 package ai.devsync.backend;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
@@ -21,7 +24,7 @@ public class InsightController {
     private final InsightService service;
     public InsightController(InsightService service) { this.service = service; }
 
-    public record TextInput(String text) {}
+    public record TextInput(@NotBlank @Size(max = 10_000) String text) {}
 
     @GetMapping("/impact")
     public InsightEngine.Result impact(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID projectId,
@@ -31,7 +34,7 @@ public class InsightController {
 
     @PostMapping("/issue")
     public InsightEngine.Result issue(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID projectId,
-        @RequestParam(required = false) String revision, @RequestBody TextInput input) {
+        @RequestParam(required = false) String revision, @Valid @RequestBody TextInput input) {
         return service.issue(jwt, projectId, revision, input.text());
     }
 
@@ -73,7 +76,7 @@ public class InsightController {
 
     @PostMapping("/ci")
     public InsightEngine.Result ci(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID projectId,
-        @RequestParam(required = false) String revision, @RequestBody TextInput input) {
+        @RequestParam(required = false) String revision, @Valid @RequestBody TextInput input) {
         return service.ci(jwt, projectId, revision, input.text());
     }
 
